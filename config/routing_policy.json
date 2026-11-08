@@ -5,7 +5,7 @@
     "isolation_mode": "STRICT_DETERMINISTIC"
   },
   "allowed_telemetry_targets": {
-    "layer_1_stream": "localhost:8550/telemetry",
+    "layer_1_stream": "localhost:9550/telemetry",
     "compliance_format": "STIX_2.1",
     "max_latency_threshold_ms": 0.15
   },
