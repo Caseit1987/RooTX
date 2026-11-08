@@ -1,0 +1,24 @@
+{
+  "gateway_configuration": {
+    "chassis_name": "ROOTX-LayerZero-Gate",
+    "version": "1.0.0",
+    "isolation_mode": "STRICT_DETERMINISTIC"
+  },
+  "allowed_telemetry_targets": {
+    "layer_1_stream": "localhost:8550/telemetry",
+    "compliance_format": "STIX_2.1",
+    "max_latency_threshold_ms": 0.15
+  },
+  "edge_routing_rules": [
+    {
+      "user_agent": "Googlebot",
+      "action": "PASS_SSR_DYNAMIC_HYDRATION",
+      "bypass_cache": false
+    },
+    {
+      "user_agent": "*",
+      "action": "ENFORCE_GATE_POLICY",
+      "rate_limit_per_minute": 1200
+    }
+  ]
+}
