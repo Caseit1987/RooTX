@@ -4,32 +4,72 @@ const path = require('path');
 
 const PORT = 3000;
 
+function parseLiveLogs() {
+    try {
+        const filePath = path.join(__dirname, 'public', 'live_feed.json');
+        if (!fs.existsSync(filePath)) return { total: 0, blocked: 0, allowed: 0, events: [] };
+        
+        const lines = fs.readFileSync(filePath, 'utf-8').trim().split('\n').filter(Boolean);
+        let blocked = 0, allowed = 0;
+        let events = [];
+        
+        lines.forEach(line => {
+            const ev = JSON.parse(line);
+            if (ev.verdict === 'BLOCKED') blocked++;
+            else allowed++;
+            events.unshift(ev); // Show latest events first
+        });
+        
+        return { total: lines.length, blocked, allowed, events: events.slice(0, 5) };
+    } catch (e) {
+        return { total: 0, blocked: 0, allowed: 0, events: [] };
+    }
+}
+
 const server = http.createServer((req, res) => {
     if (req.url === '/' || req.url === '/index.html') {
+        const stats = parseLiveLogs();
         res.writeHead(200, { 'Content-Type': 'text/html' });
         res.end(`
             <!DOCTYPE html>
             <html lang="en">
             <head>
                 <meta charset="UTF-8">
-                <title>ROOTX Chassis Control Center</title>
-                <meta name="description" content="Deterministic Layer Zero Security Management Console">
+                <title>ROOTX Operational Grid Chassis</title>
                 <style>
-                    body { background: #0a0f1d; color: #00ffcc; font-family: 'Courier New', monospace; padding: 30px; }
-                    .chassis-box { background: #111a30; border: 2px solid #00ffcc; border-radius: 6px; padding: 25px; box-shadow: 0 0 15px rgba(0,255,204,0.2); max-width: 700px; margin: 0 auto; }
-                    h1 { text-align: center; letter-spacing: 3px; color: #ffffff; text-shadow: 0 0 8px #00ffcc; margin-top: 0; }
-                    .metric-line { display: flex; justify-content: space-between; border-bottom: 1px dashed #1e2d50; padding: 10px 0; font-size: 1.1rem; }
-                    .status-active { color: #33ff66; font-weight: bold; text-shadow: 0 0 5px #33ff66; }
+                    body { background: #070b12; color: #e2e8f0; font-family: monospace; padding: 30px; margin: 0; }
+                    .chassis-box { max-width: 900px; margin: 0 auto; }
+                    h1 { color: #ffffff; text-shadow: 0 0 10px #00ffcc; border-bottom: 2px solid #1e293b; padding-bottom: 10px; }
+                    .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 25px 0; }
+                    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 6px; padding: 20px; text-align: center; }
+                    .card h3 { margin: 0 0 10px 0; color: #94a3b8; }
+                    .card .metric { font-size: 2rem; font-weight: bold; }
+                    .status-total { color: #38bdf8; }
+                    .status-blocked { color: #ef4444; }
+                    .status-allowed { color: #22c55e; }
+                    .feed-box { background: #0b1329; border: 1px solid #1e293b; border-radius: 6px; padding: 20px; }
+                    .feed-item { border-bottom: 1px solid #1e293b; padding: 10px 0; display: flex; justify-content: space-between; }
+                    .tag-blocked { color: #ef4444; font-weight: bold; }
+                    .tag-allowed { color: #22c55e; font-weight: bold; }
                 </style>
             </head>
             <body>
                 <div class="chassis-box">
-                    <h1>ROOTX ENTERPRISE GATEWAY CHASSIS</h1>
-                    <hr style="border-color:#00ffcc; margin-bottom: 20px;">
-                    <div class="metric-line"><span>[+] CORE VALIDATION ENGINE:</span><span class="status-active">ONLINE (DETERMINISTIC)</span></div>
-                    <div class="metric-line"><span>[+] INPUT FUZZER PIPELINE:</span><span class="status-active">ENGAGED</span></div>
-                    <div class="metric-line"><span>[+] LOG TELEMETRY PORT:</span><span>9550 [STIX 2.1]</span></div>
-                    <div class="metric-line"><span>[+] LATENCY THRESHOLD:</span><span>&lt; 0.15ms</span></div>
+                    <h1>ROOTX ENTERPRISE OPERATIONS CHASSIS</h1>
+                    <div class="grid-container">
+                        <div class="card"><h3>TOTAL TRANSACTIONS</h3><div class="metric status-total">${stats.total}</div></div>
+                        <div class="card"><h3>THREATS BLOCKED</h3><div class="metric status-blocked">${stats.blocked}</div></div>
+                        <div class="card"><h3>ALLOWED INGRESS</h3><div class="metric status-allowed">${stats.allowed}</div></div>
+                    </div>
+                    <h2>LIVE INCIDENT INTELLIGENCE FEED</h2>
+                    <div class="feed-box">
+                        ${stats.events.length === 0 ? '<p style="color:#64748b;">No events recorded in this cycle.</p>' : stats.events.map(ev => `
+                            <div class="feed-item">
+                                <span>[${ev.timestamp}] Gate: ${ev.gate_id} - Reason: ${ev.reason}</span>
+                                <span class="${ev.verdict === 'BLOCKED' ? 'tag-blocked' : 'tag-allowed'}">[${ev.verdict}]</span>
+                            </div>
+                        `).join('')}
+                    </div>
                 </div>
             </body>
             </html>
@@ -51,6 +91,6 @@ const server = http.createServer((req, res) => {
     }
 });
 
-server.listen(PORT, 'localhost', () => {
-    console.log(`Layer 2 Dashboard running at http://localhost:${PORT}/`);
+server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Layer 2 Dashboard active on port ${PORT}...`);
 });
