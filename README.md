@@ -36,3 +36,10 @@ When evaluating multi-vector exploitation vectors directly against our Layer 0 r
   * **Result:** `{"status": "FUZZ_BLOCKED", "reason": "ADVANCED_SIGNATURE_MATCHED"}`
 * **XSS Script Vector Check:** `echo '{"payload": "<script>alert(1)</script>"}' | python3 core/fuzzer.py`
   * **Result:** `{"status": "FUZZ_BLOCKED", "reason": "ADVANCED_SIGNATURE_MATCHED"}`
+
+### 4. Advanced Blocked Signature Test Logs
+When evaluating multi-vector exploitation vectors directly against our Layer 0 regular expression gate (`core/fuzzer.py`), the validation loop isolates and drops attacks natively:
+* **SQL Injection Vector Check:** `echo '{"query": "UNION SELECT username..."}' | python3 core/fuzzer.py`
+  * **Result:** `{"status": "FUZZ_BLOCKED", "reason": "ADVANCED_SIGNATURE_MATCHED"}`
+* **XSS Script Vector Check:** `echo '{"payload": "<script>alert(1)</script>"}' | python3 core/fuzzer.py`
+  * **Result:** `{"status": "FUZZ_BLOCKED", "reason": "ADVANCED_SIGNATURE_MATCHED"}`
