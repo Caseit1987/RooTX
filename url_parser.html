@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ROOTX // URL Protocol & Parse Validator</title>
+    <style>
+        body { font-family: monospace; background: #0d1117; color: #c9d1d9; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #161b22; padding: 20px; border: 1px solid #30363d; border-radius: 6px; }
+        input, button { width: 100%; padding: 10px; margin-top: 10px; background: #0d1117; border: 1px solid #30363d; color: #fff; box-sizing: border-box; }
+        button { background: #238636; cursor: pointer; font-weight: bold; border: none; margin-top: 15px; }
+        button:hover { background: #2ea44f; }
+        .result { margin-top: 20px; padding: 15px; background: #0d1117; border-left: 4px solid #8b949e; display: none; }
+        .error { border-left-color: #da3633; color: #f85149; }
+        .success { border-left-color: #238636; }
+        span { color: #58a6ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>[ROOTX] URL Structure Parser</h3>
+        <input type="text" id="urlInput" placeholder="Enter target URL (e.g., https://10.1.10)...">
+        <button onclick="parseTargetURL()">Analyze Ingress Path</button>
+        <div id="outputBlock" class="result"></div>
+    </div>
+    <script>
+        function parseTargetURL() {
+            const input = document.getElementById('urlInput').value.trim();
+            const output = document.getElementById('outputBlock');
+            output.style.display = 'block';
+            try {
+                const parsed = new URL(input);
+                const defaultPorts = { 'http:': '80', 'https:': '443', 'ftp:': '21' };
+                const activePort = parsed.port || defaultPorts[parsed.protocol] || 'Not Explicitly Stated';
+                output.className = 'result success';
+                output.innerHTML = `
+                    <strong>Verdict: VALID INGRESS STRUCTURE</strong><br><br>
+                    • Protocol: <span>${parsed.protocol.replace(':', '')}</span><br>
+                    • Domain/IP: <span>${parsed.hostname}</span><br>
+                    • Active Port: <span>${activePort}</span><br>
+                    • Path Scope: <span>${parsed.pathname}</span>
+                `;
+            } catch (err) {
+                output.className = 'result error';
+                output.innerHTML = `<strong>Verdict: INVALID URL STRUCTURE</strong><br>Execution Error: Input fails basic RFC structural parsing constraints.`;
+            }
+        }
+    </script>
+</body>
+</html>
