@@ -4,6 +4,7 @@ import json
 import time
 import sys
 import os
+import uuid
 
 sys.path.append(os.getcwd())
 try:
@@ -11,6 +12,13 @@ try:
 except ImportError:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import core.engine as layer_zero_gate
+
+# Feed path resolved from this file's location, not the working directory,
+# so the webhook logs correctly no matter where it is started from.
+FEED_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "dashboard", "public", "live_feed.json",
+)
 
 class TelemetryIngestionHandler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
@@ -27,12 +35,12 @@ class TelemetryIngestionHandler(http.server.BaseHTTPRequestHandler):
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "type": "SECURITY_ALERT" if is_blocked else "TRANSACTION_INGEST",
                 "gate_id": payload_data.get("gate_id", "GLOBAL_GATE"),
-                "reason": gate_verdict.get("reason", "N/A") if is_blocked else "N/A",
+                "reason": gate_verdict.get("reason", "N/A") if is_blocked else "VALIDATED_TRANSACTION",
                 "verdict": "BLOCKED" if is_blocked else "ALLOWED",
-                "id": f"indicator--{int(time.time())}"
+                "id": f"indicator--{uuid.uuid4()}"
             }
             
-            with open("dashboard/public/live_feed.json", "a+") as f:
+            with open(FEED_PATH, "a+") as f:
                 f.write(json.dumps(event_log) + "\n")
                 
             self.send_response(200)
