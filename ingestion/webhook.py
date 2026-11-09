@@ -2,31 +2,36 @@
 import http.server
 import json
 import time
+import sys
+import os
+
+sys.path.append(os.getcwd())
+try:
+    import core.engine as layer_zero_gate
+except ImportError:
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import core.engine as layer_zero_gate
 
 class TelemetryIngestionHandler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
-        """
-        Layer 1: Receives validation telemetry and security alerts.
-        Differentiates normal ingestion from blocked threat events.
-        """
         try:
             content_length = int(self.headers['Content-Length'])
             post_data = self.rfile.read(content_length)
-            payload = json.loads(post_data.decode('utf-8'))
+            raw_payload_str = post_data.decode('utf-8')
             
-            # Detect threat alert indicators from Layer 0 gate logic
-            is_alert = payload.get("status") in ["FUZZ_BLOCKED", "FUZZ_REJECTED", "BLOCKED"]
+            gate_verdict = layer_zero_gate.validate_gate_policy(raw_payload_str)
+            is_blocked = gate_verdict.get("status") == "BLOCKED"
+            payload_data = json.loads(raw_payload_str)
             
             event_log = {
                 "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "type": "SECURITY_ALERT" if is_alert else "TRANSACTION_INGEST",
-                "gate_id": payload.get("gate_id", "GLOBAL_GATE"),
-                "reason": payload.get("reason", "N/A"),
-                "verdict": "BLOCKED" if is_alert else "ALLOWED",
+                "type": "SECURITY_ALERT" if is_blocked else "TRANSACTION_INGEST",
+                "gate_id": payload_data.get("gate_id", "GLOBAL_GATE"),
+                "reason": gate_verdict.get("reason", "N/A") if is_blocked else "N/A",
+                "verdict": "BLOCKED" if is_blocked else "ALLOWED",
                 "id": f"indicator--{int(time.time())}"
             }
             
-            # Append incident events dynamically to the threat database feed
             with open("dashboard/public/live_feed.json", "a+") as f:
                 f.write(json.dumps(event_log) + "\n")
                 
@@ -34,16 +39,17 @@ class TelemetryIngestionHandler(http.server.BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
             
-            response = {"status": "PROCESSED", "event_id": event_log["id"]}
+            response = {"status": "BLOCKED" if is_blocked else "PROCESSED", "event_id": event_log["id"]}
+            if is_blocked:
+                response["reason"] = gate_verdict.get("reason")
             self.wfile.write(json.dumps(response).encode('utf-8'))
-            
         except (json.JSONDecodeError, KeyError, ValueError):
             self.send_response(400)
             self.end_headers()
 
 if __name__ == "__main__":
     server = http.server.HTTPServer(('0.0.0.0', 9550), TelemetryIngestionHandler)
-    print("Layer 1 Telemetry Engine listening securely on port 9550...")
+    print("Layer 1 Telemetry Engine listening securely on port 9550 with Layer 0 Protection Enabled...")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
