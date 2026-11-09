@@ -1,1 +1,76 @@
-IyBST09UWCDigJQgTGF5ZXIgWmVybyBUZWxlbWV0cnkgVmFsaWRhdGlvbiBDaGFzc2lzCgpST09UWCBpcyBhIGxvY2FsIHRlbGVtZXRyeSB2YWxpZGF0aW9uIHBpcGVsaW5lOiBhIExheWVyIDAgZnV6emVyIGFuZCBlbmdpbmUgY2hlY2sKaW5jb21pbmcgcGF5bG9hZHMsIGEgTGF5ZXIgMSB3ZWJob29rIGluZ2VzdHMgdGhlIG9uZXMgdGhhdCBwYXNzLCBhbmQgYSBMYXllciAyCmRhc2hib2FyZCBzaG93cyBsaXZlIGNvdW50cyBmcm9tIHRoZSBmZWVkLiBJdCBydW5zIG9uIGEgcGhvbmUgdW5kZXIgVGVybXV4IHdpdGgKUE0yLiBUaGlzIHJlcG8gYWxzbyBjb250YWlucyB0aGUgU2hlcmxvY2sgT1NJTlQgcHJvamVjdCAoYHNoZXJsb2NrX3Byb2plY3QvYCkKYWxvbmdzaWRlIHRoZSBST09UWCBjaGFzc2lzLgoKIyMgQ29yZSBQcm9jZXNzIEFyY2hpdGVjdHVyZQoKLSAqKkxheWVyIDAgKFZhbGlkYXRpb24gR2F0ZSk6KiogaW5wdXQgZnV6emluZyAoYGNvcmUvZnV6emVyLnB5YCkgYW5kIGxvZ2ljYWwKICBwYXRoIGNoZWNraW5nIChgY29yZS9lbmdpbmUucHlgKS4gUnVucyBvbiBkZW1hbmQgZm9yIGVhY2ggcGF5bG9hZCwgbm90IGFzIGEKICBzZXJ2aWNlLgotICoqTGF5ZXIgMSAoVGVsZW1ldHJ5IHBpcGVsaW5lKToqKiBpbmdlc3Rpb24gc2VydmVyIChgaW5nZXN0aW9uL3dlYmhvb2sucHlgKQogIG9uIHBvcnQgOTU1MC4gQWNjZXB0ZWQgZXZlbnRzIGFyZSBhcHBlbmRlZCB0bwogIGBkYXNoYm9hcmQvcHVibGljL2xpdmVfZmVlZC5qc29uYCBhcyBKU09OIGxpbmVzLiBQYXlsb2FkcyBibG9ja2VkIGJ5IHRoZQogIGZ1enplciBuZXZlciByZWFjaCB0aGUgd2ViaG9vayBvciB0aGUgZmVlZC4KLSAqKkxheWVyIDIgKERhc2hib2FyZCk6KiogTm9kZSBzZXJ2ZXIgKGBkYXNoYm9hcmQvc2VydmVyLmpzYCkgb24gcG9ydCAzMDAwLgogIFJlYWRzIHRoZSBmZWVkIG9uIGV2ZXJ5IHJlcXVlc3QgYW5kIHJlbmRlcnMgbGl2ZSBjb3VudHM6IFRPVEFMIFRSQU5TQUNUSU9OUwogIChgVFJBTlNBQ1RJT05fSU5HRVNUYCArIGBBTExPV0VEYCksIGJsb2NrZWQsIGZlZWQgZW50cmllcywgYW5kIHRoZSBsYXN0IDEwCiAgZW50cmllcy4gVGhlIGZlZWQgaXMgSlNPTiBsaW5lcywgbm90IFNUSVggMi4xLiBHYXRlIGxhdGVuY3kgaXMgbm90IG1lYXN1cmVkCiAgYnkgdGhpcyBkYXNoYm9hcmQuCgojIyBMb2NhbCBJbnN0YWxsYXRpb24gJiBRdWlja3N0YXJ0CgojIyMgMS4gU3RhcnQgdGhlIHNlcnZpY2VzIChQTTIpCgpgYGBiYXNoCnBtMiBzdGFydCBpbmdlc3Rpb24vd2ViaG9vay5weSAtLW5hbWUgInJvb3R4LWxheWVyMS10ZWxlbWV0cnkiIC0taW50ZXJwcmV0ZXIgcHl0aG9uMwpwbTIgc3RhcnQgZGFzaGJvYXJkL3NlcnZlci5qcyAtLW5hbWUgInJvb3R4LWxheWVyMi1kYXNoYm9hcmQiCnBtMiBzdGF0dXMKYGBgCgojIyMgMi4gUnVuIGFuIGVuZC10by1lbmQgY2xlYW4gcGFzcwoKYGBgYmFzaAplY2hvICd7ImdhdGVfaWQiOiA5NTUwLCAibWV0cmljX3NpZ25hdHVyZSI6ICJzaWdfd2Fsa3Rocm91Z2hfcGFzcyJ9JyB8IHB5dGhvbjMgY29yZS9mdXp6ZXIucHkgfCBweXRob24zIGNvcmUvZW5naW5lLnB5IHwgY3VybCAtWCBQT1NUIC1IICJDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24iIC1kIEAtIGh0dHA6Ly9sb2NhbGhvc3Q6OTU1MApgYGAKCkV4cGVjdGVkOiBgeyJzdGF0dXMiOiAiUFJPQ0VTU0VEIiwgImV2ZW50X2lkIjogImluZGljYXRvci0tLi4uIn1gLiBUaGUgZmVlZApnYWlucyBleGFjdGx5IG9uZSBBTExPV0VEIGVudHJ5LgoKIyMjIDMuIFZlcmlmeQoKYGBgYmFzaApjdXJsIC1zIGh0dHA6Ly9sb2NhbGhvc3Q6MzAwMC9zdGF0dXMKY3VybCAtcyBodHRwOi8vbG9jYWxob3N0OjMwMDAvIHwgZ3JlcCAtaSAiVE9UQUwgVFJBTlNBQ1RJT05TIgpgYGAKCmAvc3RhdHVzYCByZXR1cm5zIEpTT04gd2l0aCBgdG90YWxfdHJhbnNhY3Rpb25zYCwgYGJsb2NrZWRgLCBhbmQKYGZlZWRfZW50cmllc2AuIEEgY2xlYW4gcGFzcyBhZGRzIDEgdG8gYHRvdGFsX3RyYW5zYWN0aW9uc2AgYW5kIDEgdG8KYGZlZWRfZW50cmllc2A7IGJsb2NrZWQgZG9lcyBub3QgbW92ZS4KCiMjIEJsb2NrZWQgc2lnbmF0dXJlIHRlc3QKClNRTCBpbmplY3Rpb24gY2hlY2sgKHZlcmlmaWVkIDIwMjYtMTEtMDgpOgoKYGBgYmFzaAplY2hvICd7InF1ZXJ5IjogIlVOSU9OIFNFTEVDVCB1c2VybmFtZS4uLiJ9JyB8IHB5dGhvbjMgY29yZS9mdXp6ZXIucHkKYGBgCgpFeHBlY3RlZDogYHsic3RhdHVzIjogIkZVWlpfQkxPQ0tFRCIsICJyZWFzb24iOiAiQURWQU5DRURfU0lHTkFUVVJFX01BVENIRUQifWAuClRoZSBwYXlsb2FkIHN0b3BzIGF0IHRoZSBmdXp6ZXI6IGl0IG5ldmVyIHJlYWNoZXMgdGhlIGVuZ2luZSwgdGhlIHdlYmhvb2ssIG9yCnRoZSBmZWVkLCBzbyBubyBkYXNoYm9hcmQgY291bnRlciBtb3Zlcy4KClBheWxvYWRzIHdpdGggbm8gYGdhdGVfaWRgIGFyZSByZWplY3RlZCBhdCB0aGUgd2ViaG9vawooYE1JU1NJTkdfQk9VTkRBUllfQ1JFREVOVElBTFNgKSBhbmQgbG9nZ2VkIGFzIGJsb2NrZWQgYWxlcnRzLgoKIyMgVmVyaWZpZWQgcmVzdWx0cyAoMjAyNi0xMS0wOCkKCi0gQ2xlYW4gcGFzczogUFJPQ0VTU0VELCBmZWVkICsxIEFMTE9XRUQgZW50cnksIGRhc2hib2FyZCBUT1RBTCArMS4KLSBVTklPTiBTRUxFQ1Q6IEZVWlpfQkxPQ0tFRCBhdCB0aGUgZnV6emVyLCBub3RoaW5nIHdyaXR0ZW4gdG8gdGhlIGZlZWQuCi0gTGFzdCB2ZXJpZmllZCBzdGF0ZSwgMjAyNi0xMS0wOCAyMDo0MCBDU1Q6IFRPVEFMIFRSQU5TQUNUSU9OUyA0LCBibG9ja2VkIDMsCiAgZmVlZCBlbnRyaWVzIDcuIFRoZXNlIG1vdmUgd2l0aCBldmVyeSBydW4g4oCUIHJlYWQgdGhlbSBsaXZlIGZyb20gYC9zdGF0dXNgLgotIE5vdCBtZWFzdXJlZDogZ2F0ZSBsYXRlbmN5LiBOb3QgY2xhaW1lZDogU1RJWCAyLjEgb3V0cHV0LCBsaW5lLXJhdGUKICBwcm9jZXNzaW5nLgo=
+# ROOTX — Layer Zero Telemetry Validation Chassis
+
+ROOTX is a local telemetry validation pipeline: a Layer 0 fuzzer and engine check
+incoming payloads, a Layer 1 webhook ingests the ones that pass, and a Layer 2
+dashboard shows live counts from the feed. It runs on a phone under Termux with
+PM2. This repo also contains the Sherlock OSINT project (`sherlock_project/`)
+alongside the ROOTX chassis.
+
+## Core Process Architecture
+
+- **Layer 0 (Validation Gate):** input fuzzing (`core/fuzzer.py`) and logical
+  path checking (`core/engine.py`). Runs on demand for each payload, not as a
+  service.
+- **Layer 1 (Telemetry pipeline):** ingestion server (`ingestion/webhook.py`)
+  on port 9550. Accepted events are appended to
+  `dashboard/public/live_feed.json` as JSON lines. Payloads blocked by the
+  fuzzer never reach the webhook or the feed.
+- **Layer 2 (Dashboard):** Node server (`dashboard/server.js`) on port 3000.
+  Reads the feed on every request and renders live counts: TOTAL TRANSACTIONS
+  (`TRANSACTION_INGEST` + `ALLOWED`), blocked, feed entries, and the last 10
+  entries. The feed is JSON lines, not STIX 2.1. Gate latency is not measured
+  by this dashboard.
+
+## Local Installation & Quickstart
+
+### 1. Start the services (PM2)
+
+```bash
+pm2 start ingestion/webhook.py --name "rootx-layer1-telemetry" --interpreter python3
+pm2 start dashboard/server.js --name "rootx-layer2-dashboard"
+pm2 status
+```
+
+### 2. Run an end-to-end clean pass
+
+```bash
+echo '{"gate_id": 9550, "metric_signature": "sig_walkthrough_pass"}' | python3 core/fuzzer.py | python3 core/engine.py | curl -X POST -H "Content-Type: application/json" -d @- http://localhost:9550
+```
+
+Expected: `{"status": "PROCESSED", "event_id": "indicator--..."}`. The feed
+gains exactly one ALLOWED entry.
+
+### 3. Verify
+
+```bash
+curl -s http://localhost:3000/status
+curl -s http://localhost:3000/ | grep -i "TOTAL TRANSACTIONS"
+```
+
+`/status` returns JSON with `total_transactions`, `blocked`, and
+`feed_entries`. A clean pass adds 1 to `total_transactions` and 1 to
+`feed_entries`; blocked does not move.
+
+## Blocked signature test
+
+SQL injection check (verified 2026-11-08):
+
+```bash
+echo '{"query": "UNION SELECT username..."}' | python3 core/fuzzer.py
+```
+
+Expected: `{"status": "FUZZ_BLOCKED", "reason": "ADVANCED_SIGNATURE_MATCHED"}`.
+The payload stops at the fuzzer: it never reaches the engine, the webhook, or
+the feed, so no dashboard counter moves.
+
+Payloads with no `gate_id` are rejected at the webhook
+(`MISSING_BOUNDARY_CREDENTIALS`) and logged as blocked alerts.
+
+## Verified results (2026-11-08)
+
+- Clean pass: PROCESSED, feed +1 ALLOWED entry, dashboard TOTAL +1.
+- UNION SELECT: FUZZ_BLOCKED at the fuzzer, nothing written to the feed.
+- Last verified state, 2026-11-08 20:40 CST: TOTAL TRANSACTIONS 4, blocked 3,
+  feed entries 7. These move with every run — read them live from `/status`.
+- Not measured: gate latency. Not claimed: STIX 2.1 output, line-rate
+  processing.
