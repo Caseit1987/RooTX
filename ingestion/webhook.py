@@ -28,7 +28,7 @@ class TelemetryIngestionHandler(http.server.BaseHTTPRequestHandler):
             raw_payload_str = post_data.decode('utf-8')
             
             gate_verdict = layer_zero_gate.validate_gate_policy(raw_payload_str)
-            is_blocked = gate_verdict.get("status") == "BLOCKED"
+            is_blocked = gate_verdict.get("status") in ("BLOCKED", "REJECTED")
             payload_data = json.loads(raw_payload_str)
             
             event_log = {
