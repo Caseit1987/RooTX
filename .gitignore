@@ -45,3 +45,6 @@ tests/.excluded_sites
 
 # Vim swap files
 *.swp
+
+# ROOTX runtime feed (generated, do not commit)
+dashboard/public/live_feed.json

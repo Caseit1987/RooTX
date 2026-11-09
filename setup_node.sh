@@ -2,7 +2,7 @@
 echo "[+] Initializing ROOTX Environment Deployment Pipeline..."
 
 # 1. Recreate complete target service layout folder matrices
-mkdir -p core ingestion dashboard/public config
+mkdir -p core ingestion ingestion/formatters dashboard/public dashboard/assets config
 
 # 2. Instantiate basic dynamic metadata matrices if missing
 if [ ! -f config/routing_policy.json ]; then
