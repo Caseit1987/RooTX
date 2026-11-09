@@ -13,6 +13,10 @@
         .error { border-left-color: #da3633; color: #f85149; }
         .success { border-left-color: #238636; }
         span { color: #58a6ff; font-weight: bold; }
+        .note { font-size: 12px; color: #8b949e; margin-top: 14px; }
+        .examples { margin-top: 14px; font-size: 13px; color: #8b949e; }
+        .examples button { width: auto; padding: 6px 10px; margin: 4px 4px 0 0; font-size: 13px; background: #21262d; border: 1px solid #30363d; font-weight: normal; }
+        .examples button:hover { background: #30363d; }
     </style>
 </head>
 <body>
@@ -20,30 +24,130 @@
         <h3>[ROOTX] URL Structure Parser</h3>
         <input type="text" id="urlInput" placeholder="Enter target URL (e.g., https://10.1.10)...">
         <button onclick="parseTargetURL()">Analyze Ingress Path</button>
+        <div class="examples">
+            Try one:
+            <button type="button" data-example="https://example.com:8080/path">https://example.com:8080/path</button>
+            <button type="button" data-example="example.com:8080">example.com:8080</button>
+            <button type="button" data-example="example.com">example.com</button>
+            <button type="button" data-example="https://">https:// (invalid)</button>
+            <button type="button" data-example="javascript:alert(1)">javascript:… (invalid)</button>
+        </div>
         <div id="outputBlock" class="result"></div>
+        <p class="note">Parsing runs entirely in your browser. A bare domain or host:port is checked as https:// and that is noted. A protocol on its own, like "https://", has no domain, so it is invalid.</p>
     </div>
     <script>
+        const DEFAULT_PORTS = { 'http:': '80', 'https:': '443', 'ftp:': '21', 'ws:': '80', 'wss:': '443' };
+        const ALLOWED_PROTOCOLS = ['http:', 'https:', 'ftp:', 'ws:', 'wss:'];
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // A real hostname: localhost, an IPv4 address, or dotted labels.
+        // Single labels like "https" are NOT a domain — that is what let
+        // "example.com:8080" mis-parse before (it was read as scheme
+        // "example.com:" with an empty host, so the values showed blank).
+        function isValidHostname(host) {
+            if (!host) return false;
+            const h = host.toLowerCase();
+            if (h === 'localhost') return true;
+            if (/^(\d{1,3}\.){3}\d{1,3}$/.test(h)) {
+                return h.split('.').every(n => Number(n) <= 255);
+            }
+            if (!h.includes('.')) return false;
+            return h.split('.').every(label => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
+        }
+
+        function invalid(message) { return { ok: false, message }; }
+
+        function finish(url, assumedProtocol) {
+            if (!ALLOWED_PROTOCOLS.includes(url.protocol)) {
+                return invalid('Unsupported protocol "' + url.protocol + '". Use http, https, ftp, ws, or wss.');
+            }
+            if (!url.hostname || !isValidHostname(url.hostname)) {
+                return invalid('That URL has no valid domain/hostname.');
+            }
+            const explicitPort = url.port || null;
+            const port = explicitPort || DEFAULT_PORTS[url.protocol] || '(none)';
+            return {
+                ok: true,
+                assumedProtocol,
+                protocol: url.protocol.replace(':', ''),
+                hostname: url.hostname,
+                port: explicitPort ? port + ' (explicit)' : port + ' (default for ' + url.protocol.replace(':', '') + ')',
+                pathname: url.pathname || '/'
+            };
+        }
+
+        function parseTarget(input) {
+            const value = input.trim();
+            if (!value) return invalid('Please enter a URL.');
+            if (/\s/.test(value)) return invalid('A URL cannot contain spaces.');
+
+            // 1. It has "scheme:// ..." — parse it exactly as written. NO fallback.
+            //    "https://" throws here and is reported invalid, instead of being
+            //    retried as "https://https://" (which parsed "https" as a host).
+            if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(value)) {
+                let url;
+                try { url = new URL(value); }
+                catch (e) { return invalid('"' + value + '" is not a valid URL — check the domain and the port (a port must be a number, 1-65535). "https://" on its own has no domain.'); }
+                return finish(url, false);
+            }
+
+            // 2. Bare host:port, e.g. "example.com:8080" — detect it first, then
+            //    check it as https://host:port. Feeding it straight to new URL()
+            //    mis-read it as scheme "example.com:" with an empty host.
+            const hostPort = value.match(/^([^:\/\s]+):(\d+)(\/.*)?$/);
+            if (hostPort) {
+                const portNum = Number(hostPort[2]);
+                if (portNum < 1 || portNum > 65535) return invalid('Port ' + hostPort[2] + ' is out of range (1-65535).');
+                if (!isValidHostname(hostPort[1])) return invalid('"' + hostPort[1] + '" is not a valid domain.');
+                let url;
+                try { url = new URL('https://' + value); }
+                catch (e) { return invalid('"' + value + '" is not a valid URL.'); }
+                return finish(url, true);
+            }
+
+            // 3. Something with a colon that is NOT host:port — a scheme without
+            //    "//", a bad port, or similar. Do not guess; say so.
+            //    e.g. "javascript:alert(1)", "example.com:abc", "https:example.com"
+            if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(value)) {
+                return invalid('"' + value + '" is not a valid URL. Use the full form, e.g. https://example.com:8080 — a port must be a number (1-65535).');
+            }
+
+            // 4. Bare domain / domain with a path, e.g. "example.com" — assume https://.
+            let url;
+            try { url = new URL('https://' + value); }
+            catch (e) { return invalid('"' + value + '" is not a valid URL. Include a protocol, e.g. https://example.com'); }
+            return finish(url, true);
+        }
+
         function parseTargetURL() {
-            const input = document.getElementById('urlInput').value.trim();
+            const input = document.getElementById('urlInput').value;
             const output = document.getElementById('outputBlock');
             output.style.display = 'block';
-            try {
-                const parsed = new URL(input);
-                const defaultPorts = { 'http:': '80', 'https:': '443', 'ftp:': '21' };
-                const activePort = parsed.port || defaultPorts[parsed.protocol] || 'Not Explicitly Stated';
-                output.className = 'result success';
-                output.innerHTML = `
-                    <strong>Verdict: VALID INGRESS STRUCTURE</strong><br><br>
-                    • Protocol: <span>${parsed.protocol.replace(':', '')}</span><br>
-                    • Domain/IP: <span>${parsed.hostname}</span><br>
-                    • Active Port: <span>${activePort}</span><br>
-                    • Path Scope: <span>${parsed.pathname}</span>
-                `;
-            } catch (err) {
+            const data = parseTarget(input);
+            if (!data.ok) {
                 output.className = 'result error';
-                output.innerHTML = `<strong>Verdict: INVALID URL STRUCTURE</strong><br>Execution Error: Input fails basic RFC structural parsing constraints.`;
+                output.innerHTML = '<strong>Verdict: INVALID URL STRUCTURE</strong><br>' + escapeHtml(data.message);
+                return;
             }
+            output.className = 'result success';
+            output.innerHTML =
+                '<strong>Verdict: VALID INGRESS STRUCTURE</strong><br><br>' +
+                (data.assumedProtocol ? 'No protocol was entered, so https:// was assumed.<br><br>' : '') +
+                '• Protocol: <span>' + escapeHtml(data.protocol) + '</span><br>' +
+                '• Domain/IP: <span>' + escapeHtml(data.hostname) + '</span><br>' +
+                '• Active Port: <span>' + escapeHtml(data.port) + '</span><br>' +
+                '• Path Scope: <span>' + escapeHtml(data.pathname) + '</span>';
         }
+
+        document.querySelectorAll('[data-example]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('urlInput').value = btn.dataset.example;
+                parseTargetURL();
+            });
+        });
     </script>
 </body>
 </html>

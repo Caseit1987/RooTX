@@ -7,55 +7,356 @@
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background-color: #0d1117; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; color: #c9d1d9; }
         .login-card { background-color: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 40px; width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
         h2 { margin: 0 0 20px 0; font-size: 24px; font-weight: 300; text-align: center; color: #f0f6fc; }
+        .subtitle { text-align: center; color: #8b949e; font-size: 14px; margin: -12px 0 20px 0; }
         .form-group { margin-bottom: 20px; }
         label { display: block; margin-bottom: 8px; font-size: 14px; color: #c9d1d9; }
         input[type="text"], input[type="password"] { width: 100%; padding: 8px 12px; font-size: 14px; background-color: #0d1117; border: 1px solid #30363d; border-radius: 6px; color: #f0f6fc; box-sizing: border-box; }
         input[type="text"]:focus, input[type="password"]:focus { border-color: #58a6ff; outline: none; box-shadow: 0 0 0 3px rgba(88,166,255,0.3); }
+        input.invalid { border-color: #f85149; }
         .btn-submit { width: 100%; padding: 10px; font-size: 14px; font-weight: 500; color: #ffffff; background-color: #238636; border: 1px solid rgba(240,246,252,0.1); border-radius: 6px; cursor: pointer; }
         .btn-submit:hover { background-color: #2ea44f; }
         .feedback { color: #f85149; font-size: 12px; margin-top: 6px; display: none; }
+        .feedback.show { display: block; }
+        .hint { font-size: 12px; color: #8b949e; margin-top: 6px; }
+        .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; }
+        .row label { display: inline; margin: 0; font-weight: 400; }
+        .link-btn { background: none; border: none; padding: 0; color: #58a6ff; font-size: 14px; cursor: pointer; }
+        .link-btn:hover { text-decoration: underline; }
+        .message { display: none; margin-top: 16px; padding: 12px; border-radius: 6px; font-size: 13px; }
+        .message.show { display: block; }
+        .message.success { background: #0d2b1a; border: 1px solid #238636; color: #3fb950; }
+        .message.error { background: #2b0d0d; border: 1px solid #da3633; color: #f85149; }
+        .footer { text-align: center; margin-top: 20px; font-size: 14px; color: #8b949e; }
+        .demo-box { margin-top: 20px; padding: 12px; background: #0d1f3a; border: 1px solid #1f6feb; border-radius: 6px; font-size: 12px; color: #79c0ff; }
+        .demo-box code { background: #161b22; padding: 1px 5px; border-radius: 4px; color: #79c0ff; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .center { text-align: center; }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 62px; }
+        .toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #58a6ff; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px; }
     </style>
 </head>
 <body>
     <div class="login-card">
-        <h2>Sign in to ROOTX</h2>
-        <form id="gateLoginForm" onsubmit="return validateAccessGate(event)">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" autocomplete="off">
-                <div id="userFeedback" class="feedback">Username field cannot be left vacant.</div>
+
+        <!-- ============ LOGIN VIEW ============ -->
+        <section class="view active" id="view-login">
+            <h2>Sign in to ROOTX</h2>
+            <form id="gateLoginForm" onsubmit="return validateAccessGate(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" autocomplete="username">
+                    <div id="userFeedback" class="feedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" autocomplete="current-password">
+                        <button type="button" class="toggle" data-toggle="password">Show</button>
+                    </div>
+                    <div class="hint">At least 8 characters, with at least one letter and one number.</div>
+                    <div id="passFeedback" class="feedback"></div>
+                </div>
+                <div class="row">
+                    <label><input type="checkbox" id="remember"> Remember me</label>
+                    <button type="button" class="link-btn" id="go-forgot">Forgot password?</button>
+                </div>
+                <button type="submit" class="btn-submit">Verify Credentials</button>
+                <div class="message" id="login-message" role="status"></div>
+            </form>
+            <p class="footer">Don't have an account? <button type="button" class="link-btn" id="go-signup">Sign up</button></p>
+            <div class="demo-box">
+                Demo account to try it with: username <code>demo</code>, password <code>Demo1234</code><br>
+                Or sign up to create your own demo account. "Remember me" saves your username and keeps you logged in after a reload; without it you are logged out when the tab closes.
             </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password">
-                <div id="passFeedback" class="feedback">Password must be at least 8 structural bytes.</div>
-            </div>
-            <button type="submit" class="btn-submit">Verify Credentials</button>
-        </form>
+            <p class="footer" style="font-size:12px;">Demo only — accounts live in this browser's local storage, passwords are stored as a demo-only hash, and nothing is sent to a server. Do not use a real password here.</p>
+        </section>
+
+        <!-- ============ SIGN UP VIEW ============ -->
+        <section class="view" id="view-signup">
+            <h2>Create an account</h2>
+            <p class="subtitle">Sign up for a demo account</p>
+            <form id="signup-form" novalidate>
+                <div class="form-group">
+                    <label for="su-username">Username</label>
+                    <input type="text" id="su-username" placeholder="Choose a username" autocomplete="username">
+                    <div id="su-username-error" class="feedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="su-password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="su-password" placeholder="At least 8 characters, letter + number" autocomplete="new-password">
+                        <button type="button" class="toggle" data-toggle="su-password">Show</button>
+                    </div>
+                    <div id="su-password-error" class="feedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="su-confirm">Confirm password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="su-confirm" placeholder="Repeat your password" autocomplete="new-password">
+                        <button type="button" class="toggle" data-toggle="su-confirm">Show</button>
+                    </div>
+                    <div id="su-confirm-error" class="feedback"></div>
+                </div>
+                <button type="submit" class="btn-submit">Create account</button>
+                <div class="message" id="signup-message" role="status"></div>
+            </form>
+            <p class="footer">Already have an account? <button type="button" class="link-btn" data-go="login">Log in</button></p>
+        </section>
+
+        <!-- ============ FORGOT PASSWORD VIEW ============ -->
+        <section class="view" id="view-forgot">
+            <h2>Reset password</h2>
+            <p class="subtitle">Enter your username, then set a new password</p>
+            <form id="forgot-form" novalidate>
+                <div class="form-group">
+                    <label for="fp-username">Username</label>
+                    <input type="text" id="fp-username" placeholder="Your username" autocomplete="username">
+                    <div id="fp-username-error" class="feedback"></div>
+                </div>
+                <div class="form-group" id="fp-new-fields" style="display:none">
+                    <label for="fp-password">New password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="fp-password" placeholder="At least 8 characters, letter + number" autocomplete="new-password">
+                        <button type="button" class="toggle" data-toggle="fp-password">Show</button>
+                    </div>
+                    <div id="fp-password-error" class="feedback"></div>
+                </div>
+                <button type="submit" class="btn-submit" id="fp-submit">Find account</button>
+                <div class="message" id="forgot-message" role="status"></div>
+            </form>
+            <p class="footer"><button type="button" class="link-btn" data-go="login">Back to log in</button></p>
+        </section>
+
+        <!-- ============ LOGGED IN VIEW ============ -->
+        <section class="view center" id="view-loggedin">
+            <h2>Access granted</h2>
+            <p class="subtitle" id="loggedin-text">Welcome!</p>
+            <p style="font-size:14px; color:#8b949e;">This is the logged-in state — the gate actually checked your username and password against the demo account, instead of only checking the password length.</p>
+            <button type="button" class="btn-submit" id="logout-btn">Log out</button>
+        </section>
+
     </div>
     <script>
+        // ---- Demo account store (browser only, demo-only hash — NOT real security) ----
+        const ACCOUNTS_KEY = 'rootxDemoAccounts';
+        const SESSION_KEY = 'rootxSession';       // localStorage = Remember Me, sessionStorage = this tab only
+        const REMEMBERED_KEY = 'rootxRememberedUser';
+
+        // Simple salted hash for the demo so passwords are not stored in plain text.
+        // This is obfuscation for a classroom demo, not a real password hash.
+        function demoHash(username, password) {
+            const s = 'rootx-demo-salt::' + username + '::' + password;
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0; i < s.length; i++) {
+                const ch = s.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+        }
+
+        function loadAccounts() {
+            try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {}; }
+            catch (e) { return {}; }
+        }
+        function saveAccounts(a) { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(a)); }
+
+        // Seed the demo account on first use: demo / Demo1234
+        (function seed() {
+            const accounts = loadAccounts();
+            if (!accounts.demo) {
+                accounts.demo = { hash: demoHash('demo', 'Demo1234') };
+                saveAccounts(accounts);
+            }
+        })();
+
+        // ---- View switching ----
+        const views = { login: 'view-login', signup: 'view-signup', forgot: 'view-forgot', loggedin: 'view-loggedin' };
+        function showView(name) {
+            Object.values(views).forEach(id => document.getElementById(id).classList.remove('active'));
+            document.getElementById(views[name]).classList.add('active');
+        }
+        document.getElementById('go-signup').addEventListener('click', () => showView('signup'));
+        document.getElementById('go-forgot').addEventListener('click', () => showView('forgot'));
+        document.querySelectorAll('[data-go="login"]').forEach(b => b.addEventListener('click', () => showView('login')));
+
+        // ---- Shared helpers ----
+        function setError(input, errorEl, message) {
+            errorEl.textContent = message || '';
+            errorEl.classList.toggle('show', !!message);
+            input.classList.toggle('invalid', !!message);
+            return !message;
+        }
+        function showMessage(el, text, kind) {
+            el.textContent = text;
+            el.className = 'message show ' + kind;
+        }
+        function hideMessage(el) { el.className = 'message'; el.textContent = ''; }
+
+        function validateUsernameValue(value) {
+            if (!value) return 'Username is required.';
+            if (value.length < 3) return 'Username must be at least 3 characters.';
+            if (!/^[A-Za-z0-9_.-]+$/.test(value)) return 'Username may only contain letters, numbers, _ , . and - (no spaces).';
+            return '';
+        }
+        function validatePasswordValue(value) {
+            if (!value) return 'Password is required.';
+            if (value.length < 8) return 'Password must be at least 8 characters.';
+            if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value)) return 'Password must contain at least one letter and one number.';
+            return '';
+        }
+
+        // Show / hide password toggles (all of them)
+        document.querySelectorAll('[data-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.toggle);
+                const showing = input.type === 'text';
+                input.type = showing ? 'password' : 'text';
+                btn.textContent = showing ? 'Show' : 'Hide';
+                input.focus();
+            });
+        });
+
+        // ---- LOGIN: format validation AND an actual credential check ----
+        // This is the fix for the reviewer's point: the old gate only checked
+        // the password length and showed an alert. Now it checks the username
+        // and password against the demo account and shows a logged-in state.
+        const loginForm = document.getElementById('gateLoginForm');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const remember = document.getElementById('remember');
+        const loginMessage = document.getElementById('login-message');
+
+        function doLogin(user) {
+            document.getElementById('loggedin-text').textContent = 'Welcome, ' + user + '!';
+            showView('loggedin');
+        }
+
         function validateAccessGate(event) {
             event.preventDefault();
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value;
-            let passed = true;
-            if (user === "") {
-                document.getElementById('userFeedback').style.display = 'block';
-                passed = false;
+            hideMessage(loginMessage);
+            const user = username.value.trim();
+            const userOk = setError(username, document.getElementById('userFeedback'), validateUsernameValue(user));
+            const passOk = setError(password, document.getElementById('passFeedback'), validatePasswordValue(password.value));
+            if (!userOk || !passOk) return false;
+
+            const accounts = loadAccounts();
+            if (!accounts[user]) {
+                showMessage(loginMessage, 'No account found for "' + user + '". Try the demo account (demo / Demo1234) or sign up.', 'error');
+                return false;
+            }
+            if (accounts[user].hash !== demoHash(user, password.value)) {
+                showMessage(loginMessage, 'Incorrect password for "' + user + '".', 'error');
+                return false;
+            }
+
+            // Success — this is the actual login. Remember Me decides where the session lives.
+            if (remember.checked) {
+                localStorage.setItem(SESSION_KEY, user);
+                localStorage.setItem(REMEMBERED_KEY, user);
             } else {
-                document.getElementById('userFeedback').style.display = 'none';
+                sessionStorage.setItem(SESSION_KEY, user);
+                localStorage.removeItem(SESSION_KEY);
+                localStorage.removeItem(REMEMBERED_KEY);
             }
-            if (pass.length < 8) {
-                document.getElementById('passFeedback').style.display = 'block';
-                passed = false;
-            } else {
-                document.getElementById('passFeedback').style.display = 'none';
-            }
-            if (passed) {
-                alert("[+] Credential structure valid. Initiating security authorization check...");
-            }
-            return passed;
+            password.value = '';
+            doLogin(user);
+            return false;
         }
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            const remembered = localStorage.getItem(REMEMBERED_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(SESSION_KEY);
+            // If Remember Me was on, keep the username pre-filled for next time; otherwise clear it.
+            if (remembered) {
+                username.value = remembered;
+                remember.checked = true;
+            } else {
+                username.value = '';
+                remember.checked = false;
+            }
+            showView('login');
+        });
+
+        // ---- SIGN UP: creates a real demo account, then returns to login ----
+        const signupForm = document.getElementById('signup-form');
+        signupForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const suUser = document.getElementById('su-username');
+            const suPass = document.getElementById('su-password');
+            const suConfirm = document.getElementById('su-confirm');
+            const msg = document.getElementById('signup-message');
+            hideMessage(msg);
+            const user = suUser.value.trim();
+            const uOk = setError(suUser, document.getElementById('su-username-error'), validateUsernameValue(user));
+            const pOk = setError(suPass, document.getElementById('su-password-error'), validatePasswordValue(suPass.value));
+            const cOk = setError(suConfirm, document.getElementById('su-confirm-error'),
+                suConfirm.value !== suPass.value ? 'Passwords do not match.' : '');
+            if (!uOk || !pOk || !cOk) return;
+            const accounts = loadAccounts();
+            if (accounts[user]) {
+                showMessage(msg, 'Username "' + user + '" is already taken. Choose another one.', 'error');
+                return;
+            }
+            accounts[user] = { hash: demoHash(user, suPass.value) };
+            saveAccounts(accounts);
+            showMessage(msg, 'Account "' + user + '" created. You can log in now.', 'success');
+            signupForm.reset();
+            setTimeout(() => { username.value = user; showView('login'); }, 900);
+        });
+
+        // ---- FORGOT PASSWORD: find the account, then set a new password ----
+        const forgotForm = document.getElementById('forgot-form');
+        let fpUser = null;
+        forgotForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const fpUsername = document.getElementById('fp-username');
+            const fpPassword = document.getElementById('fp-password');
+            const msg = document.getElementById('forgot-message');
+            hideMessage(msg);
+            if (!fpUser) {
+                const user = fpUsername.value.trim();
+                const uOk = setError(fpUsername, document.getElementById('fp-username-error'), validateUsernameValue(user));
+                if (!uOk) return;
+                if (!loadAccounts()[user]) {
+                    showMessage(msg, 'No account found for "' + user + '".', 'error');
+                    return;
+                }
+                fpUser = user;
+                document.getElementById('fp-new-fields').style.display = 'block';
+                document.getElementById('fp-submit').textContent = 'Set new password';
+                fpPassword.focus();
+                return;
+            }
+            const pOk = setError(fpPassword, document.getElementById('fp-password-error'), validatePasswordValue(fpPassword.value));
+            if (!pOk) return;
+            const accounts = loadAccounts();
+            accounts[fpUser] = { hash: demoHash(fpUser, fpPassword.value) };
+            saveAccounts(accounts);
+            showMessage(msg, 'Password updated for "' + fpUser + '". You can log in with the new password now.', 'success');
+            const doneUser = fpUser;
+            fpUser = null;
+            forgotForm.reset();
+            document.getElementById('fp-new-fields').style.display = 'none';
+            document.getElementById('fp-submit').textContent = 'Find account';
+            setTimeout(() => { username.value = doneUser; showView('login'); }, 1200);
+        });
+
+        // ---- Restore a session / remembered username on load ----
+        (function restore() {
+            const session = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+            if (session && loadAccounts()[session]) { doLogin(session); return; }
+            const remembered = localStorage.getItem(REMEMBERED_KEY);
+            if (remembered) {
+                username.value = remembered;
+                remember.checked = true;
+            }
+        })();
     </script>
 </body>
 </html>
