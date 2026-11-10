@@ -4,6 +4,7 @@ Apple Developer
 Apple Discussions
 Archive.org
 Blogger
+BoardGameGeek
 Championat
 Chatujme.cz
 Codolio
@@ -17,13 +18,13 @@ Hubski
 Instapaper
 ObservableHQ
 Odysee
-Outgress
 PCGamer
 Rarible
 Realmeye
 Reddit
 ReverbNation
 RocketTube
+RuneScape
 Scribd
 Shelf
 SlideShare
