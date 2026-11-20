@@ -1,4 +1,3 @@
-APClips
 Airliners
 Apple Developer
 Apple Discussions
@@ -13,9 +12,7 @@ HackerNews
 Hashnode
 Hubski
 Instapaper
-LibraryThing
 Linktree
-Minecraft
 ObservableHQ
 Odysee
 PCGamer
@@ -26,7 +23,6 @@ ReverbNation
 RocketTube
 Scribd
 Shelf
-Signal
 SlideShare
 Splice
 Spotify
@@ -45,4 +41,3 @@ mercadolivre
 opennet
 phpRU
 social.tchncs.de
-xHamster
