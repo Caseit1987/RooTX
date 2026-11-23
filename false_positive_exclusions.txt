@@ -3,6 +3,8 @@ Airliners
 Apple Developer
 Apple Discussions
 Archive.org
+Blogger
+BoardGameGeek
 Chatujme.cz
 Codolio
 DeviantArt
@@ -14,7 +16,6 @@ Hashnode
 Hubski
 Instapaper
 Linktree
-LiveJournal
 ObservableHQ
 Odysee
 PCGamer
@@ -33,6 +34,7 @@ TryHackMe
 Velomania
 Vero
 YandexMusic
+authorSTREAM
 dailykos
 fixya
 hunting
