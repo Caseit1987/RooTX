@@ -9,11 +9,13 @@ Chatujme.cz
 Codolio
 DeviantArt
 Discord.bio
+F3.cool
 GaiaOnline
 GeeksforGeeks
 Hashnode
 Hubski
 Instapaper
+Kongregate
 Linktree
 Memrise
 ObservableHQ
@@ -29,7 +31,7 @@ Scribd
 Shelf
 SlideShare
 Spotify
-Strava
+Trakt
 TryHackMe
 Velomania
 Vero
@@ -42,7 +44,6 @@ hunting
 igromania
 interpals
 mercadolivre
-nnRU
 opennet
 phpRU
 social.tchncs.de
