@@ -4,9 +4,6 @@ AniWorld
 Apple Developer
 Apple Discussions
 Archive.org
-BabyRu
-Blogger
-Carbonmade
 Championat
 Chatujme.cz
 Codecademy
@@ -22,8 +19,10 @@ Instapaper
 Kongregate
 Linktree
 Memrise
+Minecraft
 ObservableHQ
 Odysee
+OurDJTalk
 PCGamer
 Rarible
 Realmeye
@@ -36,9 +35,8 @@ SlideShare
 Spotify
 TryHackMe
 Velomania
+Venmo
 Vero
-Wikipedia
-WordPress
 YandexMusic
 authorSTREAM
 dailykos
